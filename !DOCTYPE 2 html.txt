@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine</title>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: "Georgia", serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      max-width: 650px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      color: #e63946;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #333;
+      line-height: 1.7;
+      font-size: 18px;
+    }
+
+    .question {
+      margin-top: 30px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #e63946;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background-color: #e63946;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      background-color: #d62839;
+    }
+
+    #noBtn {
+      background-color: #aaa;
+      color: white;
+      position: absolute;
+      right: 0;
+    }
+
+    .message {
+      margin-top: 25px;
+      font-size: 22px;
+      color: #e63946;
+      font-weight: bold;
+      display: none;
+    }
+
+    /* Rose animation */
+    .rose {
+      position: fixed;
+      animation: floatUp 6s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-200px); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Matilda</h1>
+
+    <p>
+      From the moment you came into my life, something quietly changed inside me.
+      You didn’t just make me happy, you made me feel at home. In your laughter I
+      find comfort, in your presence I find peace, and in your heart I see a
+      future I want to protect and build every single day.
+    </p>
+
+    <p>
+      I don’t just think about today when I think about you. I imagine the years
+      ahead, the small moments, the challenges, the growth, and the love that
+      deepens with time. I picture us learning each other more with every season,
+      standing side by side through wins and losses, choosing each other even on
+      the difficult days. I want to grow with you, not just grow old, but grow
+      wiser, stronger, and more in love as time passes.
+    </p>
+
+    <p>
+      I want to be there for the quiet mornings, the late night talks, the shared
+      dreams, and the memories we haven’t made yet. I want to hold your hand when
+      life feels overwhelming and celebrate with you when life feels kind. I want
+      us to look back one day, older and smiling, knowing we chose love again and
+      again.
+    </p>
+
+    <div class="question">
+      Will you be my Valentine? ❤️
+    </div>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes ❤️</button>
+      <button id="noBtn">No 🙃</button>
+    </div>
+
+    <div class="message" id="loveMessage">
+      I knew it ❤️ I can’t wait to grow old with you.
+    </div>
+  </div>
+
+  <!-- Optional background music -->
+  <audio id="loveMusic" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"></audio>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const message = document.getElementById("loveMessage");
+  const music = document.getElementById("loveMusic");
+
+  // CRAZY NO BUTTON MOVEMENT
+  function moveButton() {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+    noBtn.style.position = "fixed";
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+  }
+
+  noBtn.addEventListener("mouseover", moveButton);
+  noBtn.addEventListener("mousedown", moveButton);
+  noBtn.addEventListener("touchstart", moveButton);
+
+  // ROSES GENERATOR
+  function createRose() {
+    const rose = document.createElement("div");
+    rose.classList.add("rose");
+    rose.innerHTML = "🌹";
+    rose.style.left = Math.random() * window.innerWidth + "px";
+    rose.style.fontSize = Math.random() * 20 + 24 + "px";
+    document.body.appendChild(rose);
+    setTimeout(() => rose.remove(), 6000);
+  }
+
+  // YES BUTTON ACTION
+  yesBtn.addEventListener("click", () => {
+    message.style.display = "block";
+    yesBtn.disabled = true;
+    noBtn.style.display = "none";
+    music.play();
+    setInterval(createRose, 300);
+  });
+</script>
+
+</body>
+</html>
